@@ -8,7 +8,7 @@
 		<IsAotCompatible>true</IsAotCompatible>
 		<CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
 
-		<VersionPrefix>1.0.0</VersionPrefix>
+		<VersionPrefix>1.0.1</VersionPrefix>
 		<Authors>ds5678</Authors>
 		<Copyright>Copyright (c) ds5678</Copyright>
 		<Company>AssetRipper</Company>

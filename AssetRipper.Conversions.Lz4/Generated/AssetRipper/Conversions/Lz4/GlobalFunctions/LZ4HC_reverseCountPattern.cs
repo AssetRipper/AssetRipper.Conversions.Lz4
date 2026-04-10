@@ -12,7 +12,7 @@ internal static partial class LZ4HC_reverseCountPattern
 		void* ptr2 = ptr;
 		unchecked
 		{
-			for (; ptr >= (byte*)iLow + 4 && LZ4_read32_2.Invoke((byte*)ptr + -4) == num; ptr = (byte*)ptr + -4)
+			for (; ptr >= (byte*)iLow + 4 && LZ4_read32_7.Invoke((byte*)ptr + -4) == num; ptr = (byte*)ptr + -4)
 			{
 			}
 			void* ptr3 = Unsafe.AsPointer(ref Unsafe.AddByteOffset(ref num, 3));

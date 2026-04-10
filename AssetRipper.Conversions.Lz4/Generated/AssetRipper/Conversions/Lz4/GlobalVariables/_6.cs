@@ -4,9 +4,9 @@ using AssetRipper.Conversions.Lz4.Structures;
 
 namespace AssetRipper.Conversions.Lz4.GlobalVariables;
 
-[MangledName("__const.LZ4_isLittleEndian.one.9")]
-[DemangledName("__const.LZ4_isLittleEndian.one.9")]
-internal static partial class _9
+[MangledName("__const.LZ4_isLittleEndian.one.6")]
+[DemangledName("__const.LZ4_isLittleEndian.one.6")]
+internal static partial class _6
 {
 	[FixedAddressValueType]
 	private static anon __value;
@@ -25,7 +25,7 @@ internal static partial class _9
 		}
 	}
 
-	unsafe static _9()
+	unsafe static _6()
 	{
 		Value = new anon
 		{

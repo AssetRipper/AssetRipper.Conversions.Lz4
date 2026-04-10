@@ -9,7 +9,7 @@ internal static partial class LZ4MID_fillHTable
 		unchecked
 		{
 			void* hashTable = &((LZ4HC_CCtx_internal*)cctx)->hashTable;
-			void* ptr = (byte*)hashTable + 65536;
+			void* hTable = (byte*)hashTable + 65536;
 			int dictLimit = ((LZ4HC_CCtx_internal*)cctx)->dictLimit;
 			int num = dictLimit + (int)size - 8;
 			int i = ((LZ4HC_CCtx_internal*)cctx)->nextToUpdate;
@@ -17,12 +17,12 @@ internal static partial class LZ4MID_fillHTable
 			{
 				for (; (uint)i < (uint)num; i += 3)
 				{
-					((int*)hashTable)[(uint)LZ4MID_hash4Ptr.Invoke((byte*)dict + (uint)i + (0L - (long)(uint)dictLimit))] = i;
-					((int*)ptr)[(uint)LZ4MID_hash8Ptr.Invoke((byte*)dict + (uint)i + 1 + (0L - (long)(uint)dictLimit))] = i + 1;
+					LZ4MID_addPosition.Invoke(hashTable, LZ4MID_hash4Ptr.Invoke((byte*)dict + (uint)i + (0L - (long)(uint)dictLimit)), i);
+					LZ4MID_addPosition.Invoke(hTable, LZ4MID_hash8Ptr.Invoke((byte*)dict + (uint)i + 1 + (0L - (long)(uint)dictLimit)), i + 1);
 				}
 				for (i = (((ulong)size <= 32776uL) ? ((LZ4HC_CCtx_internal*)cctx)->nextToUpdate : (num - 32768)); (uint)i < (uint)num; i++)
 				{
-					((int*)ptr)[(uint)LZ4MID_hash8Ptr.Invoke((byte*)dict + (uint)i + (0L - (long)(uint)dictLimit))] = i;
+					LZ4MID_addPosition.Invoke(hTable, LZ4MID_hash8Ptr.Invoke((byte*)dict + (uint)i + (0L - (long)(uint)dictLimit)), i);
 				}
 				((LZ4HC_CCtx_internal*)cctx)->nextToUpdate = num;
 			}

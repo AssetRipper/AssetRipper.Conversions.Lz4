@@ -61,21 +61,21 @@ public static partial class Lz4Codec
 		}
 	}
 
-	[MangledName("__const.LZ4_isLittleEndian.one.9")]
-	[DemangledName("__const.LZ4_isLittleEndian.one.9")]
-	public static anon _9
+	[MangledName("__const.LZ4_isLittleEndian.one.6")]
+	[DemangledName("__const.LZ4_isLittleEndian.one.6")]
+	public static anon _6
 	{
 		get
 		{
-			return AssetRipper.Conversions.Lz4.GlobalVariables._9.Value;
+			return AssetRipper.Conversions.Lz4.GlobalVariables._6.Value;
 		}
 		set
 		{
-			AssetRipper.Conversions.Lz4.GlobalVariables._9.Value = value;
+			AssetRipper.Conversions.Lz4.GlobalVariables._6.Value = value;
 		}
 	}
 
-	public static InlineArray13_LZ4HC_match_t k_clTable
+	public static InlineArray13_cParams_t k_clTable
 	{
 		get
 		{
@@ -117,14 +117,34 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_initStream.Invoke(buffer, size);
 	}
 
-	public unsafe static long LZ4_read_ARCH(void* memPtr)
+	public unsafe static int LZ4_compress_generic(void* cctx, void* src, void* dst, int srcSize, void* inputConsumed, int dstCapacity, int outputDirective, int tableType, int dictDirective, int dictIssue, int acceleration)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read_ARCH.Invoke(memPtr);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_compress_generic.Invoke(cctx, src, dst, srcSize, inputConsumed, dstCapacity, outputDirective, tableType, dictDirective, dictIssue, acceleration);
 	}
 
-	public static int LZ4_isLittleEndian()
+	public unsafe static int LZ4_compress_generic_validated(void* cctx, void* source, void* dest, int inputSize, void* inputConsumed, int maxOutputSize, int outputDirective, int tableType, int dictDirective, int dictIssue, int acceleration)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_isLittleEndian.Invoke();
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_compress_generic_validated.Invoke(cctx, source, dest, inputSize, inputConsumed, maxOutputSize, outputDirective, tableType, dictDirective, dictIssue, acceleration);
+	}
+
+	public unsafe static int LZ4_hashPosition(void* p, int tableType)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_hashPosition.Invoke(p, tableType);
+	}
+
+	public unsafe static void LZ4_putPositionOnHash(void* p, int h, void* tableBase, int tableType)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_putPositionOnHash.Invoke(p, h, tableBase, tableType);
+	}
+
+	public unsafe static void LZ4_putIndexOnHash(int idx, int h, void* tableBase, int tableType)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_putIndexOnHash.Invoke(idx, h, tableBase, tableType);
+	}
+
+	public unsafe static void* LZ4_getPositionOnHash(int h, void* tableBase, int tableType)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_getPositionOnHash.Invoke(h, tableBase, tableType);
 	}
 
 	public unsafe static int LZ4_read32(void* memPtr)
@@ -132,9 +152,44 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read32.Invoke(memPtr);
 	}
 
-	public unsafe static void* LZ4_getPositionOnHash(int h, void* tableBase, int tableType)
+	public unsafe static int LZ4_getIndexOnHash(int h, void* tableBase, int tableType)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_getPositionOnHash.Invoke(h, tableBase, tableType);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_getIndexOnHash.Invoke(h, tableBase, tableType);
+	}
+
+	public unsafe static void LZ4_wildCopy8(void* dstPtr, void* srcPtr, void* dstEnd)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_wildCopy8.Invoke(dstPtr, srcPtr, dstEnd);
+	}
+
+	public unsafe static void LZ4_writeLE16(void* memPtr, short value)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_writeLE16.Invoke(memPtr, value);
+	}
+
+	public unsafe static int LZ4_count(void* pIn, void* pMatch, void* pInLimit)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_count.Invoke(pIn, pMatch, pInLimit);
+	}
+
+	public unsafe static void LZ4_clearHash(int h, void* tableBase, int tableType)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_clearHash.Invoke(h, tableBase, tableType);
+	}
+
+	public unsafe static void LZ4_write32(void* memPtr, int value)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_write32.Invoke(memPtr, value);
+	}
+
+	public unsafe static void* LZ4_getPosition(void* p, void* tableBase, int tableType)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_getPosition.Invoke(p, tableBase, tableType);
+	}
+
+	public unsafe static void LZ4_putPosition(void* p, void* tableBase, int tableType)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_putPosition.Invoke(p, tableBase, tableType);
 	}
 
 	[MangledName("llvm.memcpy.p0.p0.i64")]
@@ -144,9 +199,9 @@ public static partial class Lz4Codec
 		AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_memcpy_p0_p0_i64.Invoke(parameter_0, parameter_1, parameter_2, parameter_3);
 	}
 
-	public unsafe static void LZ4_writeLE16(void* memPtr, short value)
+	public unsafe static long LZ4_read_ARCH(void* memPtr)
 	{
-		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_writeLE16.Invoke(memPtr, value);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read_ARCH.Invoke(memPtr);
 	}
 
 	public static int LZ4_NbCommonBytes(long val)
@@ -159,9 +214,9 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read16.Invoke(memPtr);
 	}
 
-	public unsafe static void LZ4_write32(void* memPtr, int value)
+	public static int LZ4_isLittleEndian()
 	{
-		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_write32.Invoke(memPtr, value);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_isLittleEndian.Invoke();
 	}
 
 	[MangledName("llvm.cttz.i64")]
@@ -181,6 +236,16 @@ public static partial class Lz4Codec
 	public unsafe static void LZ4_write16(void* memPtr, short value)
 	{
 		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_write16.Invoke(memPtr, value);
+	}
+
+	public static int LZ4_hash5(long sequence, int tableType)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_hash5.Invoke(sequence, tableType);
+	}
+
+	public static int LZ4_hash4(int sequence, int tableType)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_hash4.Invoke(sequence, tableType);
 	}
 
 	public static long LZ4_stream_t_alignment()
@@ -203,6 +268,11 @@ public static partial class Lz4Codec
 	public unsafe static int LZ4_compress_fast_extState_fastReset(void* state, void* src, void* dst, int srcSize, int dstCapacity, int acceleration)
 	{
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_compress_fast_extState_fastReset.Invoke(state, src, dst, srcSize, dstCapacity, acceleration);
+	}
+
+	public unsafe static void LZ4_prepareTable(void* cctx, int inputSize, int tableType)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_prepareTable.Invoke(cctx, inputSize, tableType);
 	}
 
 	public unsafe static int LZ4_compress_fast(void* src, void* dest, int srcSize, int dstCapacity, int acceleration)
@@ -312,9 +382,19 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_decompress_safe.Invoke(source, dest, compressedSize, maxDecompressedSize);
 	}
 
+	public unsafe static int LZ4_decompress_generic(void* src, void* dst, int srcSize, int outputSize, int partialDecoding, int dict, void* lowPrefix, void* dictStart, long dictSize)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_decompress_generic.Invoke(src, dst, srcSize, outputSize, partialDecoding, dict, lowPrefix, dictStart, dictSize);
+	}
+
 	public unsafe static short LZ4_readLE16(void* memPtr)
 	{
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_readLE16.Invoke(memPtr);
+	}
+
+	public unsafe static long read_variable_length(void* ip, void* ilimit, int initial_check)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.read_variable_length.Invoke(ip, ilimit, initial_check);
 	}
 
 	public unsafe static int LZ4_decompress_safe_partial(void* src, void* dst, int compressedSize, int targetOutputSize, int dstCapacity)
@@ -325,6 +405,11 @@ public static partial class Lz4Codec
 	public unsafe static int LZ4_decompress_fast(void* source, void* dest, int originalSize)
 	{
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_decompress_fast.Invoke(source, dest, originalSize);
+	}
+
+	public unsafe static int LZ4_decompress_unsafe_generic(void* istart, void* ostart, int decompressedSize, long prefixSize, void* dictStart, long dictSize)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_decompress_unsafe_generic.Invoke(istart, ostart, decompressedSize, prefixSize, dictStart, dictSize);
 	}
 
 	public unsafe static long read_long_length_no_check(void* pp)
@@ -385,6 +470,11 @@ public static partial class Lz4Codec
 	public unsafe static int LZ4_decompress_safe_withSmallPrefix(void* source, void* dest, int compressedSize, int maxOutputSize, long prefixSize)
 	{
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_decompress_safe_withSmallPrefix.Invoke(source, dest, compressedSize, maxOutputSize, prefixSize);
+	}
+
+	public unsafe static int LZ4_decompress_safe_doubleDict(void* source, void* dest, int compressedSize, int maxOutputSize, long prefixSize, void* dictStart, long dictSize)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_decompress_safe_doubleDict.Invoke(source, dest, compressedSize, maxOutputSize, prefixSize, dictStart, dictSize);
 	}
 
 	public unsafe static int LZ4_decompress_fast_continue(void* LZ4_streamDecode, void* source, void* dest, int originalSize)
@@ -544,9 +634,9 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_compress_generic_internal.Invoke(ctx, src, dst, srcSizePtr, dstCapacity, cLevel, limit, dict);
 	}
 
-	public unsafe static LZ4HC_match_t LZ4HC_getCLevelParams(int cLevel)
+	public unsafe static cParams_t LZ4HC_getCLevelParams(int cLevel)
 	{
-		LZ4HC_match_t result = default(LZ4HC_match_t);
+		cParams_t result = default(cParams_t);
 		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_getCLevelParams.Invoke(&result, cLevel);
 		return result;
 	}
@@ -556,30 +646,50 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4MID_compress.Invoke(ctx, src, dst, srcSizePtr, maxOutputSize, limit, dict);
 	}
 
-	[MangledName("llvm.experimental.noalias.scope.decl")]
-	[DemangledName("llvm.experimental.noalias.scope.decl")]
-	public static void llvm_experimental_noalias_scope_decl(object parameter_0)
+	public unsafe static int LZ4HC_compress_hashChain(void* ctx, void* src, void* dst, void* srcSizePtr, int maxOutputSize, int maxNbAttempts, int limit, int dict)
 	{
-		AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_experimental_noalias_scope_decl.Invoke(parameter_0);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_compress_hashChain.Invoke(ctx, src, dst, srcSizePtr, maxOutputSize, maxNbAttempts, limit, dict);
 	}
 
-	[MangledName("LZ4_read32.2")]
-	[DemangledName("LZ4_read32.2")]
-	public unsafe static int LZ4_read32_2(void* memPtr)
+	public unsafe static int LZ4HC_compress_optimal(void* ctx, void* source, void* dst, void* srcSizePtr, int dstCapacity, int nbSearches, long sufficient_len, int limit, int fullUpdate, int dict, int favorDecSpeed)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read32_2.Invoke(memPtr);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_compress_optimal.Invoke(ctx, source, dst, srcSizePtr, dstCapacity, nbSearches, sufficient_len, limit, fullUpdate, dict, favorDecSpeed);
 	}
 
-	public unsafe static int LZ4HC_hashPtr(void* ptr)
+	public unsafe static cParams_t LZ4HC_FindLongerMatch(void* ctx, void* ip, void* iHighLimit, int minLen, int nbSearches, int dict, int favorDecSpeed)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_hashPtr.Invoke(ptr);
+		cParams_t result = default(cParams_t);
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_FindLongerMatch.Invoke(&result, ctx, ip, iHighLimit, minLen, nbSearches, dict, favorDecSpeed);
+		return result;
 	}
 
-	[MangledName("LZ4_read16.3")]
-	[DemangledName("LZ4_read16.3")]
-	public unsafe static short LZ4_read16_3(void* memPtr)
+	public unsafe static int LZ4HC_encodeSequence([MangledName("_ip")] void* ip, [MangledName("_op")] void* op, [MangledName("_anchor")] void* anchor, int matchLength, int offset, int limit, void* oend)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read16_3.Invoke(memPtr);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_encodeSequence.Invoke(ip, op, anchor, matchLength, offset, limit, oend);
+	}
+
+	public static int LZ4HC_literalsPrice(int litlen)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_literalsPrice.Invoke(litlen);
+	}
+
+	public static int LZ4HC_sequencePrice(int litlen, int mlen)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_sequencePrice.Invoke(litlen, mlen);
+	}
+
+	[MangledName("LZ4_wildCopy8.2")]
+	[DemangledName("LZ4_wildCopy8.2")]
+	public unsafe static void LZ4_wildCopy8_2(void* dstPtr, void* srcPtr, void* dstEnd)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_wildCopy8_2.Invoke(dstPtr, srcPtr, dstEnd);
+	}
+
+	[MangledName("LZ4_writeLE16.3")]
+	[DemangledName("LZ4_writeLE16.3")]
+	public unsafe static void LZ4_writeLE16_3(void* memPtr, short value)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_writeLE16_3.Invoke(memPtr, value);
 	}
 
 	[MangledName("LZ4_isLittleEndian.4")]
@@ -589,32 +699,54 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_isLittleEndian_4.Invoke();
 	}
 
-	[MangledName("llvm.ctlz.i32")]
-	[DemangledName("llvm.ctlz.i32")]
-	public static int llvm_ctlz_i32(int parameter_0, bool parameter_1)
+	[MangledName("LZ4_write16.5")]
+	[DemangledName("LZ4_write16.5")]
+	public unsafe static void LZ4_write16_5(void* memPtr, short value)
 	{
-		return AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_ctlz_i32.Invoke(parameter_0, parameter_1);
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_write16_5.Invoke(memPtr, value);
 	}
 
-	[MangledName("llvm.cttz.i32")]
-	[DemangledName("llvm.cttz.i32")]
-	public static int llvm_cttz_i32(int parameter_0, bool parameter_1)
+	public unsafe static cParams_t LZ4HC_InsertAndGetWiderMatch(void* hc4, void* ip, void* iLowLimit, void* iHighLimit, int longest, int maxNbAttempts, int patternAnalysis, int chainSwap, int dict, int favorDecSpeed)
 	{
-		return AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_cttz_i32.Invoke(parameter_0, parameter_1);
+		cParams_t result = default(cParams_t);
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_InsertAndGetWiderMatch.Invoke(&result, hc4, ip, iLowLimit, iHighLimit, longest, maxNbAttempts, patternAnalysis, chainSwap, dict, favorDecSpeed);
+		return result;
 	}
 
-	[MangledName("LZ4_read_ARCH.5")]
-	[DemangledName("LZ4_read_ARCH.5")]
-	public unsafe static long LZ4_read_ARCH_5(void* memPtr)
+	[MangledName("LZ4_read32.7")]
+	[DemangledName("LZ4_read32.7")]
+	public unsafe static int LZ4_read32_7(void* memPtr)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read_ARCH_5.Invoke(memPtr);
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read32_7.Invoke(memPtr);
 	}
 
-	[MangledName("LZ4_NbCommonBytes.6")]
-	[DemangledName("LZ4_NbCommonBytes.6")]
-	public static int LZ4_NbCommonBytes_6(long val)
+	public unsafe static void LZ4HC_Insert(void* hc4, void* ip)
 	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_NbCommonBytes_6.Invoke(val);
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_Insert.Invoke(hc4, ip);
+	}
+
+	public unsafe static int LZ4HC_hashPtr(void* ptr)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_hashPtr.Invoke(ptr);
+	}
+
+	[MangledName("LZ4_read16.8")]
+	[DemangledName("LZ4_read16.8")]
+	public unsafe static short LZ4_read16_8(void* memPtr)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read16_8.Invoke(memPtr);
+	}
+
+	public unsafe static int LZ4HC_countBack(void* ip, void* match, void* iMin, void* mMin)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_countBack.Invoke(ip, match, iMin, mMin);
+	}
+
+	[MangledName("LZ4_count.9")]
+	[DemangledName("LZ4_count.9")]
+	public unsafe static int LZ4_count_9(void* pIn, void* pMatch, void* pInLimit)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_count_9.Invoke(pIn, pMatch, pInLimit);
 	}
 
 	public unsafe static int LZ4HC_countPattern(void* ip, void* iEnd, int pattern32)
@@ -637,30 +769,51 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_reverseCountPattern.Invoke(ip, iLow, pattern);
 	}
 
-	[MangledName("LZ4_writeLE16.7")]
-	[DemangledName("LZ4_writeLE16.7")]
-	public unsafe static void LZ4_writeLE16_7(void* memPtr, short value)
-	{
-		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_writeLE16_7.Invoke(memPtr, value);
-	}
-
-	public unsafe static int LZ4HC_compress_optimal(void* ctx, void* source, void* dst, void* srcSizePtr, int dstCapacity, int nbSearches, long sufficient_len, int limit, int fullUpdate, int dict, int favorDecSpeed)
-	{
-		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_compress_optimal.Invoke(ctx, source, dst, srcSizePtr, dstCapacity, nbSearches, sufficient_len, limit, fullUpdate, dict, favorDecSpeed);
-	}
-
-	[MangledName("LZ4_write16.8")]
-	[DemangledName("LZ4_write16.8")]
-	public unsafe static void LZ4_write16_8(void* memPtr, short value)
-	{
-		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_write16_8.Invoke(memPtr, value);
-	}
-
 	[MangledName("llvm.fshl.i32")]
 	[DemangledName("llvm.fshl.i32")]
 	public static int llvm_fshl_i32(int parameter_0, int parameter_1, int parameter_2)
 	{
 		return AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_fshl_i32.Invoke(parameter_0, parameter_1, parameter_2);
+	}
+
+	[MangledName("LZ4_read_ARCH.10")]
+	[DemangledName("LZ4_read_ARCH.10")]
+	public unsafe static long LZ4_read_ARCH_10(void* memPtr)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read_ARCH_10.Invoke(memPtr);
+	}
+
+	[MangledName("LZ4_NbCommonBytes.11")]
+	[DemangledName("LZ4_NbCommonBytes.11")]
+	public static int LZ4_NbCommonBytes_11(long val)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_NbCommonBytes_11.Invoke(val);
+	}
+
+	public static int LZ4HC_NbCommonBytes32(int val)
+	{
+		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_NbCommonBytes32.Invoke(val);
+	}
+
+	[MangledName("llvm.ctlz.i32")]
+	[DemangledName("llvm.ctlz.i32")]
+	public static int llvm_ctlz_i32(int parameter_0, bool parameter_1)
+	{
+		return AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_ctlz_i32.Invoke(parameter_0, parameter_1);
+	}
+
+	[MangledName("llvm.cttz.i32")]
+	[DemangledName("llvm.cttz.i32")]
+	public static int llvm_cttz_i32(int parameter_0, bool parameter_1)
+	{
+		return AssetRipper.Conversions.Lz4.Intrinsics.Implemented.llvm_cttz_i32.Invoke(parameter_0, parameter_1);
+	}
+
+	public unsafe static cParams_t LZ4HC_InsertAndFindBestMatch(void* hc4, void* ip, void* iLimit, int maxNbAttempts, int patternAnalysis, int dict)
+	{
+		cParams_t result = default(cParams_t);
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_InsertAndFindBestMatch.Invoke(&result, hc4, ip, iLimit, maxNbAttempts, patternAnalysis, dict);
+		return result;
 	}
 
 	public unsafe static void* select_searchDict_function(void* dictCtx)
@@ -671,6 +824,11 @@ public static partial class Lz4Codec
 	public unsafe static int LZ4MID_hash8Ptr(void* ptr)
 	{
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4MID_hash8Ptr.Invoke(ptr);
+	}
+
+	public unsafe static void LZ4MID_addPosition(void* hTable, int hValue, int index)
+	{
+		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4MID_addPosition.Invoke(hTable, hValue, index);
 	}
 
 	public unsafe static int LZ4MID_hash4Ptr(void* ptr)
@@ -698,23 +856,23 @@ public static partial class Lz4Codec
 		return AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4_read64.Invoke(memPtr);
 	}
 
-	public unsafe static LZ4HC_match_t LZ4MID_searchExtDict(void* ip, int ipIndex, void* iHighLimit, void* dictCtx, int gDictEndIndex)
+	public unsafe static cParams_t LZ4MID_searchExtDict(void* ip, int ipIndex, void* iHighLimit, void* dictCtx, int gDictEndIndex)
 	{
-		LZ4HC_match_t result = default(LZ4HC_match_t);
+		cParams_t result = default(cParams_t);
 		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4MID_searchExtDict.Invoke(&result, ip, ipIndex, iHighLimit, dictCtx, gDictEndIndex);
 		return result;
 	}
 
-	public unsafe static LZ4HC_match_t LZ4MID_searchHCDict(void* ip, int ipIndex, void* iHighLimit, void* dictCtx, int gDictEndIndex)
+	public unsafe static cParams_t LZ4MID_searchHCDict(void* ip, int ipIndex, void* iHighLimit, void* dictCtx, int gDictEndIndex)
 	{
-		LZ4HC_match_t result = default(LZ4HC_match_t);
+		cParams_t result = default(cParams_t);
 		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4MID_searchHCDict.Invoke(&result, ip, ipIndex, iHighLimit, dictCtx, gDictEndIndex);
 		return result;
 	}
 
-	public unsafe static LZ4HC_match_t LZ4HC_searchExtDict(void* ip, int ipIndex, void* iLowLimit, void* iHighLimit, void* dictCtx, int gDictEndIndex, int currentBestML, int nbAttempts)
+	public unsafe static cParams_t LZ4HC_searchExtDict(void* ip, int ipIndex, void* iLowLimit, void* iHighLimit, void* dictCtx, int gDictEndIndex, int currentBestML, int nbAttempts)
 	{
-		LZ4HC_match_t result = default(LZ4HC_match_t);
+		cParams_t result = default(cParams_t);
 		AssetRipper.Conversions.Lz4.GlobalFunctions.LZ4HC_searchExtDict.Invoke(&result, ip, ipIndex, iLowLimit, iHighLimit, dictCtx, gDictEndIndex, currentBestML, nbAttempts);
 		return result;
 	}

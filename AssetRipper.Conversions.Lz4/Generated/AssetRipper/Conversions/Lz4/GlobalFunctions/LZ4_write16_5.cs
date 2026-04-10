@@ -3,9 +3,9 @@ using AssetRipper.Conversions.Lz4.Intrinsics.Implemented;
 
 namespace AssetRipper.Conversions.Lz4.GlobalFunctions;
 
-[MangledName("LZ4_write16.8")]
-[DemangledName("LZ4_write16.8")]
-internal static partial class LZ4_write16_8
+[MangledName("LZ4_write16.5")]
+[DemangledName("LZ4_write16.5")]
+internal static partial class LZ4_write16_5
 {
 	public unsafe static void Invoke(void* memPtr, short value)
 	{

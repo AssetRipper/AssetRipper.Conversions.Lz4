@@ -12,7 +12,7 @@ internal static partial class LZ4_isLittleEndian_4
 	public unsafe static int Invoke()
 	{
 		anon anon2 = default(anon);
-		llvm_memcpy_p0_p0_i64.Invoke(&anon2, _9.Pointer, 4L, isVolatile: false);
+		llvm_memcpy_p0_p0_i64.Invoke(&anon2, _6.Pointer, 4L, isVolatile: false);
 		return unchecked((byte)(*(sbyte*)(&anon2)));
 	}
 }
